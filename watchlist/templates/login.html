@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method='post'>
+Username<input type="text" name="username" autocomplete="off" required>
+Password<input type="password" name="password" autocomplete="off" required>
+<button name="submit">Login</button>
+</form>
+{% endblock content %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<p>{{ movies|length }} Titles</p>
+<ul class="movie-list">
+    {% for movie in movies %}
+    <li>{{ movie.title }} - {{ movie.year }}
+        <span class="float-right">
+            <a class="imdb" href="https://www.imdb.com/find?q={{ movie.title }}" target="_blank" title="Find this movie on IMDb">IMDb</a>
+	    <a href="{{ url_for('main.edit',movie_id=movie.id)}}">edit</a>
+	    <form method="post" action="{{ url_for('main.delete',movie_id=movie.id) }}">
+	    <button name="submit">delete</button>
+	    </form>        
+	</span>
+    </li>
+    {% endfor %}
+</ul>
+{% if current_user.is_authenticated %}
+<form method="post">
+<label for="Title">
+<input type="text" name="title" id="Title" autocomplete="off" required>
+<label for="Year">
+<input type="text" name="year" id="Year" aucomplete="off" required>
+<button name='submit'>Add</button>
+</form>
+<form method="post" action="{{ url_for('auth.logout') }}">
+<button name="submit">Logout</button>
+</form>
+<a href="{{ url_for('main.settings') }}">edit name</a>
+{% else %}
+<a href="{{ url_for('auth.login') }}">Login</a>
+{% endif %}
+<img alt="Walking Totoro" class="totoro" src="{{ url_for('static', filename='images/totoro.gif') }}" title="to~to~ro~">
+
+{% endblock %}
